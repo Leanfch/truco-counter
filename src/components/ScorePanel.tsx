@@ -16,15 +16,15 @@ export default function ScorePanel({ score }: ScorePanelProps) {
       </div>
 
       <div className="score-section">
-        <span className={`section-label ${score >= 15 ? "active" : ""}`}>Buenas</span>
-        <MatchSticks count={buenas} />
+        <span className={`section-label ${score < 15 ? "active" : ""}`}>Malas</span>
+        <MatchSticks count={malas} />
       </div>
 
       <div className="score-divider" />
 
       <div className="score-section">
-        <span className={`section-label ${score < 15 ? "active" : ""}`}>Malas</span>
-        <MatchSticks count={malas} />
+        <span className={`section-label ${score >= 15 ? "active" : ""}`}>Buenas</span>
+        <MatchSticks count={buenas} />
       </div>
     </div>
   );

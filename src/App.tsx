@@ -39,7 +39,6 @@ function App() {
     <div className="app">
       <header className="app-header">
         <span className="header-team">Nosotros</span>
-        <span className="header-score">{nosotros + ellos}</span>
         <span className="header-team">Ellos</span>
       </header>
 

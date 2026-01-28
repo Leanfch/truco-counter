@@ -54,7 +54,7 @@ export default function MatchSticks({ count }: MatchSticksProps) {
   if (remainder > 0) squares.push(remainder);
 
   return (
-    <div className="matchsticks">
+    <div className="matchsticks matchsticks-vertical">
       {squares.map((s, i) => (
         <MatchSquare key={i} sticks={s} />
       ))}
