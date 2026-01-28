@@ -1,16 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ScorePanel from "./components/ScorePanel";
 import WinnerModal from "./components/WinnerModal";
 import ConfirmModal from "./components/ConfirmModal";
 import "./App.css";
 
 const MAX_SCORE = 30;
+const STORAGE_KEY = "truco-state";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw) as { nosotros: number; ellos: number; winner: string | null };
+  } catch { /* ignore */ }
+  return null;
+}
 
 function App() {
-  const [nosotros, setNosotros] = useState(0);
-  const [ellos, setEllos] = useState(0);
-  const [winner, setWinner] = useState<string | null>(null);
+  const saved = loadState();
+  const [nosotros, setNosotros] = useState(saved?.nosotros ?? 0);
+  const [ellos, setEllos] = useState(saved?.ellos ?? 0);
+  const [winner, setWinner] = useState<string | null>(saved?.winner ?? null);
   const [showConfirm, setShowConfirm] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ nosotros, ellos, winner }));
+  }, [nosotros, ellos, winner]);
 
   const addScore = (
     current: number,
