@@ -26,12 +26,15 @@ function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ nosotros, ellos, winner }));
   }, [nosotros, ellos, winner]);
 
+  const vibrate = (ms = 15) => navigator.vibrate?.(ms);
+
   const addScore = (
     current: number,
     setter: React.Dispatch<React.SetStateAction<number>>,
     team: string
   ) => {
     if (winner) return;
+    vibrate();
     const next = Math.min(current + 1, MAX_SCORE);
     setter(next);
     if (next >= MAX_SCORE) setWinner(team);
@@ -42,10 +45,12 @@ function App() {
     setter: React.Dispatch<React.SetStateAction<number>>
   ) => {
     if (winner) return;
+    vibrate();
     setter(Math.max(current - 1, 0));
   };
 
   const reset = () => {
+    vibrate(30);
     setNosotros(0);
     setEllos(0);
     setWinner(null);
