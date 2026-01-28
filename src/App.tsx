@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ScorePanel from "./components/ScorePanel";
 import WinnerModal from "./components/WinnerModal";
+import ConfirmModal from "./components/ConfirmModal";
 import "./App.css";
 
 const MAX_SCORE = 30;
@@ -9,6 +10,7 @@ function App() {
   const [nosotros, setNosotros] = useState(0);
   const [ellos, setEllos] = useState(0);
   const [winner, setWinner] = useState<string | null>(null);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const addScore = (
     current: number,
@@ -33,6 +35,7 @@ function App() {
     setNosotros(0);
     setEllos(0);
     setWinner(null);
+    setShowConfirm(false);
   };
 
   return (
@@ -53,11 +56,12 @@ function App() {
       <footer className="app-footer">
         <button className="btn btn-add-footer" onClick={() => addScore(nosotros, setNosotros, "Nosotros")}>+</button>
         <button className="btn btn-subtract-footer" onClick={() => subtractScore(nosotros, setNosotros)}>−</button>
-        <button className="btn btn-reset-footer" onClick={reset} aria-label="Nueva partida">↻</button>
+        <button className="btn btn-reset-footer" onClick={() => setShowConfirm(true)} aria-label="Nueva partida">↻</button>
         <button className="btn btn-subtract-footer" onClick={() => subtractScore(ellos, setEllos)}>−</button>
         <button className="btn btn-add-footer" onClick={() => addScore(ellos, setEllos, "Ellos")}>+</button>
       </footer>
 
+      {showConfirm && <ConfirmModal onConfirm={reset} onCancel={() => setShowConfirm(false)} />}
       {winner && <WinnerModal winner={winner} onReset={reset} />}
     </div>
   );

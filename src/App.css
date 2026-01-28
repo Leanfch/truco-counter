@@ -179,7 +179,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(240, 230, 211, 0.06);
+  background: rgb(122, 59, 16);
   color: rgba(240, 230, 211, 0.5);
 }
 
@@ -221,6 +221,22 @@
   font-size: 0.85rem;
   opacity: 0.6;
   margin-bottom: 1.5rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.btn-cancel {
+  border-radius: 12px;
+  background: rgba(240, 230, 211, 0.1);
+  color: #f0e6d3;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .btn-reset {
